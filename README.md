@@ -37,7 +37,7 @@ SIMULATED label next to it.
 - C-MAPSS is simulated. Results here say nothing about real engines.
 
 ## How to run (Windows)
-1. `python -m venv .venv` then `.venv\Scripts\activate.bat`
+1. `python -m venv .enginevenv` then `.enginevenv\Scripts\activate.bat`
 2. `pip install -r requirements.txt`
 3. Download CMAPSSData.zip from data.nasa.gov and unzip it into `data/raw/`
 
