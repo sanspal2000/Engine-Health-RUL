@@ -1,55 +1,37 @@
-# Engine-Health-RUL
-Remaining-useful-life prediction for turbofan engines on NASA C-MAPSS (SIMULATED data). Engine-level train/test split, baselines first, measured results only.
 Uses simulated turbofan data. Not for real maintenance decisions.
 
-**Status:** work in progress. No results yet.
+# Engine Health: Remaining Useful Life Predictor
 
-## What this is
-Each row of the data is one flight (cycle) of one engine: a few operating
-settings and 21 sensor readings. The goal is to estimate how many flights an
-engine has left before failure (remaining useful life, RUL), and to check
-whether a model does better than simple rules.
+Predicts how many cycles a turbofan engine has left before failure, from its sensor readings, and checks the result against engine physics.
 
-## Data ledger
-| Dataset | Label | Source | Licence | Citation |
-|---|---|---|---|---|
-| NASA C-MAPSS, subset FD001 | SIMULATED | data.nasa.gov | None stated; public access | Saxena, Goebel, Simon & Eklund (2008), "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08 |
-
-Data files are not stored in this repo. See "How to run".
-
-## Plan
-- [ ] Load FD001, name columns, plot three engines
-- [ ] Create RUL labels; split train/test by engine
-- [ ] Score two baselines (average life; one-sensor rule)
-- [ ] Train one gradient-boosting model (LightGBM) and compare to baselines
-- [ ] Results table and one chart
-
-## How it is scored
-- Whole engines go to either training or testing, never both.
-- A model counts only if it beats both baselines. If it does not, that is reported.
-- Metric: RMSE in flights. No accuracy target was set in advance.
+**Status:** Phase 1 complete (Dec 2026). Data: NASA C-MAPSS FD001, **SIMULATED**.
 
 ## Results
-None yet. This section will hold one table with the split used and the
-SIMULATED label next to it.
 
-## Limitations
-- C-MAPSS is simulated. Results here say nothing about real engines.
+Split by engine (80/20 validation, official 100-engine test set), one random seed.
 
-## How to run (Windows)
-1. `python -m venv .enginevenv` then `.enginevenv\Scripts\activate.bat`
-2. `pip install -r requirements.txt`
-3. Download CMAPSSData.zip from data.nasa.gov and unzip it into `data/raw/`
+| Model | Test MAE (cycles) | Test RMSE (cycles) | Test R² |
+|---|---|---|---|
+| Baseline 1: average remaining life | 35.90 | 43.10 | −0.08 |
+| Baseline 2: one sensor (htBleed trend) | 18.86 | 22.98 | 0.69 |
+| **Random Forest** | **14.57** | **20.60** | **0.75** |
 
-## Repo layout
-- `data/raw/`: dataset files (ignored by git)
-- `notebooks/`: analysis notebooks
-- `src/`: reusable code (later)
+The Random Forest beats both baselines. Its margin over the single-sensor rule is modest (2.4 cycles test RMSE).
+
+![Test predictions](results/test_predictions.png)
+
+## Engineering check
+
+Before analysing the sensor trends, I wrote down physics predictions for how 5 sensors should move as the high-pressure compressor (HPC) wears. These were committed before the run. **3 of 5 matched** (T30, T50, Nc). The two misses share one cause: static pressure Ps30 at the HPC exit rises while total pressure P30 falls, which points to slower exit flow. Phi = fuel / Ps30 falls because Ps30 is its denominator. Full table in the notebook.
+
+![Sensor trends vs remaining life](results/sensor_correlation.png)
 
 ## Engine and sensors
+
 ![Sensor locations](docs/turbofan_sensors.svg)
 
 ## How it works
+
 ```mermaid
 flowchart LR
   subgraph A["Job cards in"]
@@ -68,3 +50,30 @@ flowchart LR
   classDef mech fill:#dbe9f7,stroke:#2f6fae
   class P5,P10 mech
 ```
+
+## Data ledger
+
+| Dataset | Label | Source | Licence | Citation |
+|---|---|---|---|---|
+| NASA C-MAPSS, FD001 | SIMULATED | data.nasa.gov | None stated; public access | Saxena, Goebel, Simon & Eklund (2008), "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08 |
+
+Data files are not stored in this repo.
+
+## Assumptions and limits
+
+- Remaining-life labels capped at 125 cycles; test scored against the true, uncapped value.
+- Model settings are common starting values, not tuned. One random seed.
+- One operating condition, one fault mode (HPC degradation). Simulated data: nothing here applies to real engines.
+- Correlation and feature importance show association, not cause.
+
+## How to run (Windows)
+
+1. `python -m venv .enginevenv` then `.enginevenv\Scripts\activate.bat`
+2. `pip install -r requirements.txt`
+3. Download `CMAPSSData.zip` from data.nasa.gov and unzip it into `data/raw/`
+4. Open `notebooks/01_rul_fd001.ipynb` and Run All
+
+## Next
+
+- Repeat with 5 random seeds and report the spread
+- Harder subsets FD002–FD004 (several operating conditions and fault modes)
