@@ -45,3 +45,26 @@ SIMULATED label next to it.
 - `data/raw/`: dataset files (ignored by git)
 - `notebooks/`: analysis notebooks
 - `src/`: reusable code (later)
+
+## Engine and sensors
+![Sensor locations](docs/turbofan_sensors.svg)
+
+## How it works
+```mermaid
+flowchart LR
+  subgraph A["Job cards in"]
+    direction TB
+    P1["1 Load and name"] --> P2["2 Check and plot"] --> P3["3 Label RUL"]
+  end
+  subgraph B["Prepare the cards"]
+    direction TB
+    P4["4 Drop flat sensors, add trend"] --> P5["5 Sensor check vs RUL"] --> P6["6 Split by engine 80/20"] --> P7["7 Test set + true RUL"]
+  end
+  subgraph C["Judge the mechanics"]
+    direction TB
+    P8["8 Two baselines"] --> P9["9 Random forest"] --> P10["10 Sensor importance"] --> P11["11 Results: MAE, RMSE, R²"]
+  end
+  A --> B --> C
+  classDef mech fill:#dbe9f7,stroke:#2f6fae
+  class P5,P10 mech
+```

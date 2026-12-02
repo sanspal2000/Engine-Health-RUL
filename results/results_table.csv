@@ -1,4 +1,4 @@
 Model,Val MAE,Val RMSE,Test MAE,Test RMSE,Test R2,Data,Split
 Baseline 1: average,36.93,41.72,35.9,43.1,-0.08,C-MAPSS FD001 (SIMULATED),"by engine: 80/20 validation, official test set"
-Baseline 2: one sensor (sensor_17_avg),18.4,23.03,18.86,22.98,0.69,C-MAPSS FD001 (SIMULATED),"by engine: 80/20 validation, official test set"
+Baseline 2: one sensor (htBleed_avg),18.4,23.03,18.86,22.98,0.69,C-MAPSS FD001 (SIMULATED),"by engine: 80/20 validation, official test set"
 Random Forest,11.87,17.0,14.57,20.6,0.75,C-MAPSS FD001 (SIMULATED),"by engine: 80/20 validation, official test set"
