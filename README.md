@@ -2,7 +2,7 @@
 Remaining-useful-life prediction for turbofan engines on NASA C-MAPSS (SIMULATED data). Engine-level train/test split, baselines first, measured results only.
 Uses simulated turbofan data. Not for real maintenance decisions.
 
-**Status:** work in progress (started 30 Nov 2026). No results yet.
+**Status:** work in progress. No results yet.
 
 ## What this is
 Each row of the data is one flight (cycle) of one engine: a few operating

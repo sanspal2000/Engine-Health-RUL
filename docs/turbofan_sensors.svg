@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="30" y="32" font-size="20" font-weight="bold" fill="#222">C-MAPSS two-spool turbofan: where the 21 sensors sit</text>
+  <text x="30" y="52" font-size="13" fill="#666">Schematic, not to scale. Side section, flow left to right. Dashed lines = measurement stations.</text>
+
+  <!-- nacelle (outer casing) -->
+  <path d="M95 175 Q100 168 115 168 L700 168 L770 200" fill="none" stroke="#444" stroke-width="3"/>
+  <path d="M95 585 Q100 592 115 592 L700 592 L770 560" fill="none" stroke="#444" stroke-width="3"/>
+  <!-- core casing / splitter -->
+  <path d="M185 283 L200 278 L780 290 L885 330" fill="none" stroke="#444" stroke-width="2.5"/>
+  <path d="M185 477 L200 482 L780 470 L885 430" fill="none" stroke="#444" stroke-width="2.5"/>
+  <!-- bypass flow arrows -->
+  <path d="M500 225 L600 225" stroke="#7aa6d6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M500 535 L600 535" stroke="#7aa6d6" stroke-width="2" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7aa6d6"/></marker></defs>
+
+  <!-- spinner and fan -->
+  <path d="M150 340 Q100 345 100 380 Q100 415 150 420 Z" fill="#cfd8e3" stroke="#555"/>
+  <rect x="150" y="176" width="22" height="408" rx="4" fill="#9cc3ea" stroke="#2f6fae"/>
+  <!-- LPC (booster) -->
+  <polygon points="200,292 290,296 290,464 200,468" fill="#bcd7f2" stroke="#2f6fae"/>
+  <!-- HPC (fault location in FD001) -->
+  <polygon points="300,296 470,330 470,430 300,464" fill="#f4b183" stroke="#b5541b" stroke-width="2"/>
+  <!-- combustor -->
+  <rect x="480" y="332" width="90" height="96" rx="6" fill="#f8cb4f" stroke="#a87a00"/>
+  <!-- HPT -->
+  <polygon points="580,332 630,326 630,434 580,428" fill="#e8705a" stroke="#9b2e1c"/>
+  <!-- LPT -->
+  <polygon points="640,326 770,302 770,458 640,434" fill="#f0a58f" stroke="#9b2e1c"/>
+  <!-- exhaust plug -->
+  <polygon points="780,355 870,380 780,405" fill="#cfd8e3" stroke="#555"/>
+
+  <!-- shafts -->
+  <rect x="300" y="369" width="330" height="22" fill="none" stroke="#e07b00" stroke-width="3"/>
+  <line x1="150" y1="380" x2="770" y2="380" stroke="#2f6fae" stroke-width="5"/>
+
+  <!-- component names -->
+  <text x="245" y="345" font-size="14" font-weight="bold" fill="#1d4f80" text-anchor="middle">LPC</text>
+  <text x="385" y="355" font-size="14" font-weight="bold" fill="#7a3a12" text-anchor="middle">HPC</text>
+  <text x="525" y="355" font-size="13" font-weight="bold" fill="#6b4c00" text-anchor="middle">Burner</text>
+  <text x="605" y="357" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">HPT</text>
+  <text x="705" y="355" font-size="14" font-weight="bold" fill="#6e2213" text-anchor="middle">LPT</text>
+  <text x="180" y="232" font-size="14" font-weight="bold" fill="#1d4f80">Fan</text>
+  <text x="300" y="232" font-size="13" fill="#b5541b">HPC wear = the FD001 fault</text>
+  <text x="625" y="216" font-size="12" fill="#5a86b8">bypass air</text>
+
+  <!-- stations -->
+  <g stroke="#333" stroke-width="1.5" stroke-dasharray="6 4">
+    <line x1="125" y1="178" x2="125" y2="582"/>
+    <line x1="250" y1="488" x2="250" y2="586"/>
+    <line x1="295" y1="290" x2="295" y2="470"/>
+    <line x1="475" y1="322" x2="475" y2="438"/>
+    <line x1="775" y1="294" x2="775" y2="466"/>
+  </g>
+  <g font-size="12" fill="#333" text-anchor="middle">
+    <text x="125" y="612">st 2</text>
+    <text x="222" y="545">st 15</text>
+    <text x="295" y="500">st 24</text>
+    <text x="475" y="500">st 30</text>
+    <text x="775" y="500">st 50</text>
+  </g>
+
+  <!-- top callouts -->
+  <g stroke="#888" stroke-width="1">
+    <line x1="110" y1="86" x2="125" y2="200"/>
+    <line x1="270" y1="136" x2="295" y2="300"/>
+    <line x1="470" y1="136" x2="475" y2="336"/>
+    <line x1="660" y1="86" x2="540" y2="336"/>
+    <line x1="800" y1="136" x2="775" y2="306"/>
+  </g>
+  <g font-size="15" fill="#222">
+    <text x="30" y="80"><tspan font-weight="bold">T2, P2</tspan>: fan inlet</text>
+    <text x="200" y="130"><tspan font-weight="bold">T24</tspan>: LPC outlet</text>
+    <text x="380" y="130"><tspan font-weight="bold">T30, P30, Ps30</tspan>: HPC outlet</text>
+    <text x="600" y="80"><tspan font-weight="bold">farB, phi</tspan>: burner fuel-air ratio, fuel flow / Ps30</text>
+    <text x="760" y="130"><tspan font-weight="bold">T50</tspan>: LPT outlet</text>
+  </g>
+
+  <!-- bottom callouts -->
+  <g stroke="#888" stroke-width="1">
+    <line x1="250" y1="586" x2="210" y2="636"/>
+    <line x1="400" y1="458" x2="400" y2="636"/>
+    <line x1="605" y1="432" x2="620" y2="636"/>
+    <line x1="745" y1="452" x2="820" y2="636"/>
+  </g>
+  <g font-size="15" fill="#222">
+    <text x="90" y="655"><tspan font-weight="bold">P15</tspan>: bypass duct</text>
+    <text x="330" y="655"><tspan font-weight="bold">htBleed</tspan>: bleed enthalpy</text>
+    <text x="560" y="655"><tspan font-weight="bold">W31</tspan>: HPT coolant</text>
+    <text x="780" y="655"><tspan font-weight="bold">W32</tspan>: LPT coolant</text>
+  </g>
+
+  <!-- key: spools and whole-engine quantities -->
+  <rect x="930" y="190" width="250" height="300" rx="8" fill="#f7f7f7" stroke="#bbb"/>
+  <text x="950" y="218" font-size="15" font-weight="bold" fill="#222">Spools and ratios</text>
+  <line x1="950" y1="246" x2="990" y2="246" stroke="#2f6fae" stroke-width="5"/>
+  <text x="1000" y="251" font-size="14" fill="#222">LP spool (fan, LPC, LPT)</text>
+  <text x="950" y="276" font-size="14" font-weight="bold" fill="#1d4f80">Nf, NRf, Nf_dmd, PCNfR_dmd</text>
+  <rect x="950" y="300" width="40" height="14" fill="none" stroke="#e07b00" stroke-width="3"/>
+  <text x="1000" y="312" font-size="14" fill="#222">HP spool (HPC, HPT)</text>
+  <text x="950" y="337" font-size="14" font-weight="bold" fill="#a85a00">Nc, NRc</text>
+  <text x="950" y="378" font-size="14" font-weight="bold" fill="#222">epr</text>
+  <text x="985" y="378" font-size="14" fill="#222">= P50 / P2</text>
+  <text x="950" y="404" font-size="14" font-weight="bold" fill="#222">BPR</text>
+  <text x="988" y="404" font-size="14" fill="#222">= bypass / core flow</text>
+  <rect x="950" y="428" width="20" height="14" fill="#f4b183" stroke="#b5541b"/>
+  <text x="980" y="440" font-size="13" fill="#222">component degrading</text>
+  <text x="950" y="462" font-size="13" fill="#222">in FD001 (HPC)</text>
+
+  <text x="30" y="700" font-size="12" fill="#777">Sensor list: Saxena, Goebel, Simon &amp; Eklund (2008), PHM08, Table 2. Data: NASA C-MAPSS, SIMULATED.</text>
+</svg>
