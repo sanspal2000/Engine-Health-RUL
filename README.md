@@ -47,6 +47,28 @@ Before running, I predicted that flight conditions would hurt accuracy more than
 
 ![All subsets](results/all_subsets_rmse.png)
 
+## Life used: a Miner's-rule feature
+
+Sensors show the *symptoms* of wear; a maintenance logbook shows the *exposure*. Notebook 03 adds two logbook-style features: a plain cycle count (B), and a severity-weighted count (C) in which each flight condition counts by its mean turbine exit temperature, like Miner's rule with harsh cycles counting more. From tractor implement testing I expected severe cycles to dominate wear.
+
+![Notebook 03 flowchart](docs/notebook03_flowchart.svg)
+
+| Subset | A: sensors only | B: + cycles so far | C: + weighted life used |
+|---|---|---|---|
+| FD001 | **20.88 ± 0.45** | 21.65 ± 0.72 | 21.65 ± 0.72 |
+| FD002 | 28.69 ± 0.19 | **27.76 ± 0.49** | 27.77 ± 0.54 |
+| FD003 | 21.65 ± 0.84 | **20.62 ± 0.60** | 20.62 ± 0.60 |
+| FD004 | 29.88 ± 0.14 | **28.80 ± 0.30** | 28.82 ± 0.28 |
+
+*Random Forest test RMSE in cycles, mean ± std over 5 seeds. SIMULATED.*
+
+- **The cycle count helped** in FD002, FD003 and FD004 (about 1 cycle, every seed), but not in FD001.
+- **Severity weighting did not help,** contrary to my prediction. Every engine flies almost the same mix of conditions: weighted ÷ plain count is 1.128–1.165 across all 260 FD002 engines. So the weighted count is a fixed multiple of the plain count and carries no new information.
+
+![Condition mix per engine](results/fd002_condition_mix.png)
+
+**Engineering takeaway:** severity weighting only helps when machines do *different* work, such as one fleet on harsh duty and another on mild duty. C-MAPSS does not simulate that, so the idea is untested here rather than disproved.
+
 ## Engine and sensors
 
 ![Sensor locations](docs/turbofan_sensors.svg)
@@ -96,5 +118,5 @@ Data files are not stored in this repo.
 
 ## Next
 
-- Repeat with 5 random seeds and report the spread
-- Harder subsets FD002–FD004 (several operating conditions and fault modes)
+- Test severity-weighted life used on a fleet with different duty cycles
+- Investigate why FD002/FD004 test error is much higher than validation error

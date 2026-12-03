@@ -1,0 +1,61 @@
+Subset,Seed,Version,Val RMSE,Test RMSE
+FD001,0,A: sensors only,17.06,20.64
+FD001,0,B: + cycles so far,16.81,22.3
+FD001,0,C: + weighted life used,16.81,22.3
+FD001,1,A: sensors only,19.15,21.64
+FD001,1,B: + cycles so far,17.19,22.29
+FD001,1,C: + weighted life used,17.19,22.29
+FD001,2,A: sensors only,22.94,20.48
+FD001,2,B: + cycles so far,18.95,21.19
+FD001,2,C: + weighted life used,18.95,21.19
+FD001,3,A: sensors only,21.23,20.74
+FD001,3,B: + cycles so far,18.86,20.65
+FD001,3,C: + weighted life used,18.86,20.65
+FD001,4,A: sensors only,16.06,20.89
+FD001,4,B: + cycles so far,14.42,21.84
+FD001,4,C: + weighted life used,14.42,21.84
+FD002,0,A: sensors only,17.3,28.72
+FD002,0,B: + cycles so far,15.9,28.16
+FD002,0,C: + weighted life used,15.91,28.4
+FD002,1,A: sensors only,19.57,28.54
+FD002,1,B: + cycles so far,16.57,27.18
+FD002,1,C: + weighted life used,16.51,27.18
+FD002,2,A: sensors only,20.13,28.93
+FD002,2,B: + cycles so far,17.62,27.89
+FD002,2,C: + weighted life used,17.54,27.71
+FD002,3,A: sensors only,18.86,28.46
+FD002,3,B: + cycles so far,17.1,27.32
+FD002,3,C: + weighted life used,17.12,27.32
+FD002,4,A: sensors only,19.17,28.8
+FD002,4,B: + cycles so far,17.43,28.26
+FD002,4,C: + weighted life used,17.44,28.25
+FD003,0,A: sensors only,22.02,20.21
+FD003,0,B: + cycles so far,17.67,19.73
+FD003,0,C: + weighted life used,17.67,19.73
+FD003,1,A: sensors only,18.09,21.83
+FD003,1,B: + cycles so far,15.29,20.72
+FD003,1,C: + weighted life used,15.29,20.72
+FD003,2,A: sensors only,17.34,22.19
+FD003,2,B: + cycles so far,15.58,20.35
+FD003,2,C: + weighted life used,15.58,20.35
+FD003,3,A: sensors only,14.93,22.29
+FD003,3,B: + cycles so far,13.48,20.98
+FD003,3,C: + weighted life used,13.48,20.98
+FD003,4,A: sensors only,18.36,21.71
+FD003,4,B: + cycles so far,15.19,21.29
+FD003,4,C: + weighted life used,15.19,21.29
+FD004,0,A: sensors only,17.1,30.0
+FD004,0,B: + cycles so far,16.53,28.87
+FD004,0,C: + weighted life used,16.51,28.86
+FD004,1,A: sensors only,16.91,30.04
+FD004,1,B: + cycles so far,15.91,28.92
+FD004,1,C: + weighted life used,15.91,28.89
+FD004,2,A: sensors only,17.85,29.77
+FD004,2,B: + cycles so far,16.92,28.74
+FD004,2,C: + weighted life used,16.96,28.79
+FD004,3,A: sensors only,19.79,29.88
+FD004,3,B: + cycles so far,18.08,28.34
+FD004,3,C: + weighted life used,18.06,28.39
+FD004,4,A: sensors only,17.36,29.71
+FD004,4,B: + cycles so far,15.71,29.14
+FD004,4,C: + weighted life used,15.71,29.16
