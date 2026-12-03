@@ -1,0 +1,6 @@
+,Val RMSE,Val RMSE,Test RMSE,Test RMSE
+,mean,std,mean,std
+Model,,,,
+Baseline 1: average,41.72,0.17,43.09,0.11
+Baseline 2: one sensor,25.18,1.68,24.33,1.22
+Random Forest,19.29,2.85,20.86,0.45

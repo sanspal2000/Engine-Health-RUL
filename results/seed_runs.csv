@@ -1,0 +1,16 @@
+Seed,Model,Baseline 2 sensor,Val RMSE,Test RMSE
+0,Baseline 1: average,,41.62,43.02
+0,Baseline 2: one sensor,htBleed_avg,25.0,22.88
+0,Random Forest,,17.06,20.61
+1,Baseline 1: average,,41.82,43.16
+1,Baseline 2: one sensor,T50_avg,26.13,25.27
+1,Random Forest,,19.15,21.62
+2,Baseline 1: average,,41.98,43.24
+2,Baseline 2: one sensor,T50_avg,26.6,25.3
+2,Random Forest,,22.94,20.49
+3,Baseline 1: average,,41.6,43.01
+3,Baseline 2: one sensor,BPR_avg,25.79,25.08
+3,Random Forest,,21.23,20.72
+4,Baseline 1: average,,41.58,42.99
+4,Baseline 2: one sensor,htBleed_avg,22.37,23.12
+4,Random Forest,,16.07,20.88

@@ -8,15 +8,15 @@ Predicts how many cycles a turbofan engine has left before failure, from its sen
 
 ## Results
 
-Split by engine (80/20 validation, official 100-engine test set), one random seed.
+Split by engine (80/20 validation, official 100-engine test set), mean ± std over 5 seeds.
 
-| Model | Test MAE (cycles) | Test RMSE (cycles) | Test R² |
-|---|---|---|---|
-| Baseline 1: average remaining life | 35.90 | 43.10 | −0.08 |
-| Baseline 2: one sensor (htBleed trend) | 18.86 | 22.98 | 0.69 |
-| **Random Forest** | **14.57** | **20.60** | **0.75** |
+| Model | Val RMSE (cycles) | Test RMSE (cycles) |
+|---|---|---|
+| Baseline 1: average remaining life | 41.72 ± 0.17 | 43.09 ± 0.11 |
+| Baseline 2: one sensor trend | 25.18 ± 1.68 | 24.33 ± 1.22 |
+| Random Forest | 19.29 ± 2.85 | 20.86 ± 0.45 |
 
-The Random Forest beats both baselines. Its margin over the single-sensor rule is modest (2.4 cycles test RMSE).
+- The Random Forest beat the best single-sensor baseline on the test set in **5 of 5 seeds**, by 3.5 cycles RMSE on average.
 
 ![Test predictions](results/test_predictions.png)
 
