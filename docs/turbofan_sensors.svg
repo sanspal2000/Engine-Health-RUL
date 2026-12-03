@@ -17,6 +17,7 @@
   <!-- spinner and fan -->
   <path d="M150 340 Q100 345 100 380 Q100 415 150 420 Z" fill="#cfd8e3" stroke="#555"/>
   <rect x="150" y="176" width="22" height="408" rx="4" fill="#9cc3ea" stroke="#2f6fae"/>
+  <rect x="145" y="171" width="32" height="418" rx="6" fill="none" stroke="#b5541b" stroke-width="2" stroke-dasharray="6 4"/>
   <!-- LPC (booster) -->
   <polygon points="200,292 290,296 290,464 200,468" fill="#bcd7f2" stroke="#2f6fae"/>
   <!-- HPC (fault location in FD001) -->
@@ -41,7 +42,7 @@
   <text x="605" y="357" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">HPT</text>
   <text x="705" y="355" font-size="14" font-weight="bold" fill="#6e2213" text-anchor="middle">LPT</text>
   <text x="180" y="232" font-size="14" font-weight="bold" fill="#1d4f80">Fan</text>
-  <text x="300" y="232" font-size="13" fill="#b5541b">HPC wear = the FD001 fault</text>
+  <text x="300" y="232" font-size="13" fill="#b5541b">HPC wear: fault in every subset</text>
   <text x="625" y="216" font-size="12" fill="#5a86b8">bypass air</text>
 
   <!-- stations -->
@@ -91,7 +92,7 @@
   </g>
 
   <!-- key: spools and whole-engine quantities -->
-  <rect x="930" y="190" width="250" height="300" rx="8" fill="#f7f7f7" stroke="#bbb"/>
+  <rect x="930" y="190" width="250" height="330" rx="8" fill="#f7f7f7" stroke="#bbb"/>
   <text x="950" y="218" font-size="15" font-weight="bold" fill="#222">Spools and ratios</text>
   <line x1="950" y1="246" x2="990" y2="246" stroke="#2f6fae" stroke-width="5"/>
   <text x="1000" y="251" font-size="14" fill="#222">LP spool (fan, LPC, LPT)</text>
@@ -104,8 +105,11 @@
   <text x="950" y="404" font-size="14" font-weight="bold" fill="#222">BPR</text>
   <text x="988" y="404" font-size="14" fill="#222">= bypass / core flow</text>
   <rect x="950" y="428" width="20" height="14" fill="#f4b183" stroke="#b5541b"/>
-  <text x="980" y="440" font-size="13" fill="#222">component degrading</text>
-  <text x="950" y="462" font-size="13" fill="#222">in FD001 (HPC)</text>
+  <text x="980" y="440" font-size="13" fill="#222">HPC: degrades in all</text>
+  <text x="950" y="460" font-size="13" fill="#222">four subsets</text>
+  <rect x="950" y="476" width="20" height="14" fill="none" stroke="#b5541b" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="980" y="488" font-size="13" fill="#222">Fan: also degrades in</text>
+  <text x="950" y="508" font-size="13" fill="#222">FD003 and FD004</text>
 
   <text x="30" y="700" font-size="12" fill="#777">Sensor list: Saxena, Goebel, Simon &amp; Eklund (2008), PHM08, Table 2. Data: NASA C-MAPSS, SIMULATED.</text>
 </svg>
