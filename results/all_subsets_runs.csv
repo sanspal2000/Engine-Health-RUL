@@ -1,0 +1,61 @@
+Subset,Seed,Model,Val RMSE,Test RMSE
+FD001,0,Baseline 1: average,41.62,43.02
+FD001,0,Baseline 2: one sensor,25.0,22.88
+FD001,0,Random Forest,17.06,20.64
+FD001,1,Baseline 1: average,41.82,43.16
+FD001,1,Baseline 2: one sensor,26.13,25.27
+FD001,1,Random Forest,19.15,21.64
+FD001,2,Baseline 1: average,41.98,43.24
+FD001,2,Baseline 2: one sensor,26.6,25.3
+FD001,2,Random Forest,22.94,20.48
+FD001,3,Baseline 1: average,41.6,43.01
+FD001,3,Baseline 2: one sensor,25.79,25.08
+FD001,3,Random Forest,21.23,20.74
+FD001,4,Baseline 1: average,41.58,42.99
+FD001,4,Baseline 2: one sensor,22.37,23.12
+FD001,4,Random Forest,16.06,20.89
+FD002,0,Baseline 1: average,41.67,54.09
+FD002,0,Baseline 2: one sensor,23.22,33.25
+FD002,0,Random Forest,17.3,28.72
+FD002,1,Baseline 1: average,41.81,54.12
+FD002,1,Baseline 2: one sensor,23.09,33.23
+FD002,1,Random Forest,19.57,28.54
+FD002,2,Baseline 1: average,41.58,54.06
+FD002,2,Baseline 2: one sensor,24.62,33.29
+FD002,2,Random Forest,20.13,28.93
+FD002,3,Baseline 1: average,41.66,54.08
+FD002,3,Baseline 2: one sensor,23.2,33.18
+FD002,3,Random Forest,18.86,28.46
+FD002,4,Baseline 1: average,41.58,54.05
+FD002,4,Baseline 2: one sensor,24.15,33.25
+FD002,4,Random Forest,19.17,28.8
+FD003,0,Baseline 1: average,40.0,44.77
+FD003,0,Baseline 2: one sensor,23.14,24.69
+FD003,0,Random Forest,22.02,20.21
+FD003,1,Baseline 1: average,40.56,45.04
+FD003,1,Baseline 2: one sensor,20.95,25.42
+FD003,1,Random Forest,18.09,21.83
+FD003,2,Baseline 1: average,41.26,45.29
+FD003,2,Baseline 2: one sensor,24.03,24.96
+FD003,2,Random Forest,17.34,22.19
+FD003,3,Baseline 1: average,39.91,44.71
+FD003,3,Baseline 2: one sensor,19.46,25.32
+FD003,3,Random Forest,14.93,22.29
+FD003,4,Baseline 1: average,40.32,44.94
+FD003,4,Baseline 2: one sensor,23.18,25.18
+FD003,4,Random Forest,18.36,21.71
+FD004,0,Baseline 1: average,40.13,54.83
+FD004,0,Baseline 2: one sensor,23.69,36.13
+FD004,0,Random Forest,17.1,30.0
+FD004,1,Baseline 1: average,40.98,54.94
+FD004,1,Baseline 2: one sensor,24.85,36.22
+FD004,1,Random Forest,16.91,30.04
+FD004,2,Baseline 1: average,40.66,54.9
+FD004,2,Baseline 2: one sensor,26.64,36.06
+FD004,2,Random Forest,17.85,29.77
+FD004,3,Baseline 1: average,41.12,54.95
+FD004,3,Baseline 2: one sensor,24.94,36.28
+FD004,3,Random Forest,19.79,29.88
+FD004,4,Baseline 1: average,40.51,54.88
+FD004,4,Baseline 2: one sensor,23.95,36.17
+FD004,4,Random Forest,17.36,29.71

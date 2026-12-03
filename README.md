@@ -26,6 +26,27 @@ Before analysing the sensor trends, I wrote down physics predictions for how 5 s
 
 ![Sensor trends vs remaining life](results/sensor_correlation.png)
 
+## All four subsets
+
+The same method on FD001–FD004 (notebook 02). One step is new: in FD002 and FD004 the engines fly in 6 flight conditions, which move sensor readings far more than wear does. K-Means groups each cycle by its operating settings, and each sensor is then z-scored within its own condition.
+
+![Notebook 02 flowchart](docs/notebook02_flowchart.svg)
+
+![Before and after condition correction](results/fd002_before_after.png)
+
+| Subset | Flight conditions | Fault modes | Best baseline | Random Forest |
+|---|---|---|---|---|
+| FD001 | 1 | 1 | 24.33 ± 1.22 | **20.88 ± 0.45** |
+| FD002 | 6 | 1 | 33.24 ± 0.04 | **28.69 ± 0.19** |
+| FD003 | 1 | 2 | 25.11 ± 0.29 | **21.65 ± 0.84** |
+| FD004 | 6 | 2 | 36.17 ± 0.08 | **29.88 ± 0.14** |
+
+*Test RMSE in cycles, mean ± std over 5 seeds. SIMULATED.*
+
+Before running, I predicted that flight conditions would hurt accuracy more than a second fault mode. They did, by about 8 cycles vs 1. The Random Forest beat the best baseline in all 20 runs.
+
+![All subsets](results/all_subsets_rmse.png)
+
 ## Engine and sensors
 
 ![Sensor locations](docs/turbofan_sensors.svg)

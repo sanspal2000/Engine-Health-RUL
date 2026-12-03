@@ -1,0 +1,13 @@
+Subset,Model,Val RMSE,Test RMSE,Data
+FD001,Baseline 1: average,41.72 ± 0.17,43.09 ± 0.11,C-MAPSS (SIMULATED)
+FD001,Baseline 2: one sensor,25.18 ± 1.68,24.33 ± 1.22,C-MAPSS (SIMULATED)
+FD001,Random Forest,19.29 ± 2.85,20.88 ± 0.45,C-MAPSS (SIMULATED)
+FD002,Baseline 1: average,41.66 ± 0.09,54.08 ± 0.03,C-MAPSS (SIMULATED)
+FD002,Baseline 2: one sensor,23.66 ± 0.69,33.24 ± 0.04,C-MAPSS (SIMULATED)
+FD002,Random Forest,19.01 ± 1.06,28.69 ± 0.19,C-MAPSS (SIMULATED)
+FD003,Baseline 1: average,40.41 ± 0.54,44.95 ± 0.23,C-MAPSS (SIMULATED)
+FD003,Baseline 2: one sensor,22.15 ± 1.89,25.11 ± 0.29,C-MAPSS (SIMULATED)
+FD003,Random Forest,18.15 ± 2.55,21.65 ± 0.84,C-MAPSS (SIMULATED)
+FD004,Baseline 1: average,40.68 ± 0.39,54.9 ± 0.05,C-MAPSS (SIMULATED)
+FD004,Baseline 2: one sensor,24.81 ± 1.16,36.17 ± 0.08,C-MAPSS (SIMULATED)
+FD004,Random Forest,17.8 ± 1.17,29.88 ± 0.14,C-MAPSS (SIMULATED)
