@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 808" width="1200" height="808" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="808" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="bold" fill="#222">How this project evolved: each result raised the next question</text>
+<text x="40" y="70" font-size="14" fill="#666">Predictions were committed to Git before each run. NASA C-MAPSS, SIMULATED data. Test RMSE in cycles.</text>
+<line x1="70" y1="110" x2="70" y2="650" stroke="#9aa5b1" stroke-width="3"/>
+<circle cx="70" cy="110" r="11" fill="#2f6fae"/>
+<text x="100" y="116" font-size="17" font-weight="bold" fill="#222">1  Baseline on FD001 (one seed)</text>
+<text x="100" y="144" font-size="15" fill="#333"><tspan font-weight="bold">Found:</tspan> Random Forest 20.6 vs 23.0 cycles for the best one-sensor rule: a modest margin</text>
+<text x="100" y="170" font-size="15" fill="#2f6fae"><tspan font-weight="bold">So next:</tspan> Is that margin real, or luck?</text>
+<circle cx="70" cy="218" r="11" fill="#2f6fae"/>
+<text x="100" y="224" font-size="17" font-weight="bold" fill="#222">2  Repeat with 5 seeds</text>
+<text x="100" y="252" font-size="15" fill="#333"><tspan font-weight="bold">Found:</tspan> Forest won 5 of 5 (20.9 ± 0.5 vs 24.3 ± 1.2). The first run had understated it</text>
+<text x="100" y="278" font-size="15" fill="#2f6fae"><tspan font-weight="bold">So next:</tspan> Do the sensor trends match engine physics?</text>
+<circle cx="70" cy="326" r="11" fill="#2f6fae"/>
+<text x="100" y="332" font-size="17" font-weight="bold" fill="#222">3  Physics predictions, written before the analysis</text>
+<rect x="562.2" y="315" width="108" height="24" rx="12" fill="#fbeed7"/>
+<text x="572.2" y="332" font-size="13" font-weight="bold" fill="#854f0b">3 of 5 held</text>
+<text x="100" y="360" font-size="15" fill="#333"><tspan font-weight="bold">Found:</tspan> Ps30 (static) rose while P30 (total) fell: slower HPC exit flow explains both misses</text>
+<text x="100" y="386" font-size="15" fill="#2f6fae"><tspan font-weight="bold">So next:</tspan> Does the method hold beyond the easiest subset?</text>
+<circle cx="70" cy="434" r="11" fill="#2f6fae"/>
+<text x="100" y="440" font-size="17" font-weight="bold" fill="#222">4  All four subsets + flight-condition correction</text>
+<rect x="544.8" y="423" width="140" height="24" rx="12" fill="#e3f2dc"/>
+<text x="554.8" y="440" font-size="13" font-weight="bold" fill="#3b6d11">prediction held</text>
+<text x="100" y="468" font-size="15" fill="#333"><tspan font-weight="bold">Found:</tspan> 6 flight conditions cost ~8 cycles, a second fault mode ~1. Forest won 20 of 20 runs</text>
+<text x="100" y="494" font-size="15" fill="#2f6fae"><tspan font-weight="bold">So next:</tspan> Can a fatigue-style feature help? Why is test error above validation error?</text>
+<circle cx="70" cy="542" r="11" fill="#2f6fae"/>
+<text x="100" y="548" font-size="17" font-weight="bold" fill="#222">5  Severity-weighted life used (Miner's rule)</text>
+<rect x="509.8" y="531" width="156" height="24" rx="12" fill="#fbe3e3"/>
+<text x="519.8" y="548" font-size="13" font-weight="bold" fill="#a32d2d">prediction failed</text>
+<text x="100" y="576" font-size="15" fill="#333"><tspan font-weight="bold">Found:</tspan> Cycle count helped ~1 cycle; weighting added nothing: every engine flies the same condition mix</text>
+<text x="100" y="602" font-size="15" fill="#2f6fae"><tspan font-weight="bold">So next:</tspan> Test on a fleet whose engines do different work (N-CMAPSS)</text>
+<circle cx="70" cy="650" r="11" fill="#2f6fae"/>
+<text x="100" y="656" font-size="17" font-weight="bold" fill="#222">6  Diagnosing the validation–test gap</text>
+<rect x="439.8" y="639" width="140" height="24" rx="12" fill="#e3f2dc"/>
+<text x="449.8" y="656" font-size="13" font-weight="bold" fill="#3b6d11">prediction held</text>
+<text x="100" y="684" font-size="15" fill="#333"><tspan font-weight="bold">Found:</tspan> Caused by the label cap at 125: FD002 test RMSE 28.7 → 16.4 when scored against capped labels</text>
+<text x="100" y="710" font-size="15" fill="#2f6fae"><tspan font-weight="bold">So next:</tspan> Try other label caps</text>
+<text x="40" y="790" font-size="12" fill="#888">Full numbers and charts: notebooks 01–03 and the README sections above.</text>
+</svg>

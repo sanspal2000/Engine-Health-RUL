@@ -20,6 +20,21 @@ Split by engine (80/20 validation, official 100-engine test set), mean ± std ov
 
 ![Test predictions](results/test_predictions.png)
 
+## How this project evolved
+
+Each result raised the next question. Predictions were committed to Git **before** each run, so the commit history shows what I expected before I saw the data.
+
+![Iteration log](docs/iteration_log.svg)
+
+| # | Question | Found | Prediction |
+|---|---|---|---|
+| 1 | Does a Random Forest beat simple baselines on FD001? | Yes, 20.6 vs 23.0 cycles, but a modest margin on one seed | – |
+| 2 | Is the margin real? | Yes: 5 of 5 seeds (20.9 ± 0.5 vs 24.3 ± 1.2); the first run understated it | – |
+| 3 | Do sensor trends match HPC-wear physics? | 3 of 5 matched; static Ps30 rose while total P30 fell, i.e. slower exit flow | 3 of 5 held |
+| 4 | Does the method hold on harder subsets? | Yes, 20 of 20 runs; flight conditions cost ~8 cycles, a second fault mode ~1 | Held |
+| 5 | Does a severity-weighted life-used feature help? | Cycle count helps ~1 cycle; weighting adds nothing, because every engine flies the same condition mix | Failed |
+| 6 | Why is test error above validation error in FD002/FD004? | The label cap at 125: 22–27% of their test engines have more life left | Held |
+
 ## Engineering check
 
 Before analysing the sensor trends, I wrote down physics predictions for how 5 sensors should move as the high-pressure compressor (HPC) wears. These were committed before the run. **3 of 5 matched** (T30, T50, Nc). The two misses share one cause: static pressure Ps30 at the HPC exit rises while total pressure P30 falls, which points to slower exit flow. Phi = fuel / Ps30 falls because Ps30 is its denominator. Full table in the notebook.
@@ -46,6 +61,10 @@ The same method on FD001–FD004 (notebook 02). One step is new: in FD002 and FD
 Before running, I predicted that flight conditions would hurt accuracy more than a second fault mode. They did, by about 8 cycles vs 1. The Random Forest beat the best baseline in all 20 runs.
 
 ![All subsets](results/all_subsets_rmse.png)
+
+**Why test error is higher in FD002/FD004:** the model was trained on remaining life capped at 125, so engines with more life left are under-predicted, and FD002/FD004 have the most of them (22% and 27% of test engines).
+
+![Gap check](results/fd002_gap_check.png)
 
 ## Life used: a Miner's-rule feature
 
@@ -118,5 +137,5 @@ Data files are not stored in this repo.
 
 ## Next
 
-- Test severity-weighted life used on a fleet with different duty cycles
-- Investigate why FD002/FD004 test error is much higher than validation error
+- Test severity-weighted life used on a fleet with different duty cycles.
+- Try other label caps (e.g. 150) to reduce under-prediction of engines with long remaining life.
