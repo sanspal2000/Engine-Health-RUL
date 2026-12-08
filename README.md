@@ -1,10 +1,12 @@
 Uses simulated turbofan data. Not for real maintenance decisions.
 
+**[▶ Try the live app](https://engine-health-rul.streamlit.app/)**: pick a NASA test engine, see its remaining-life estimate, and raise the attack slider to watch the defences react. *(Free hosting: if it is asleep, click to wake it; it takes about a minute.)*
+
 # Engine Health: Remaining Useful Life Predictor
 
 Predicts how many cycles a turbofan engine has left before failure, from its sensor readings, and checks the result against engine physics.
 
-**Status:** complete (Dec 2026): 4 notebooks, 7 iterations. Data: NASA C-MAPSS (FD001–FD004) and N-CMAPSS (DS02), all **SIMULATED**.
+**Status:** complete (Dec 2026): 6 notebooks, 9 iterations, live web app. Data: NASA C-MAPSS (FD001–FD004) and N-CMAPSS (DS02), all **SIMULATED**.
 
 ## Results
 
@@ -36,6 +38,7 @@ Each result raised the next question. Predictions were committed to Git **before
 | 6 | Why is test error above validation error in FD002/FD004? | The label cap at 125: 22–27% of their test engines have more life left | Held |
 | 7 | Is engine life counted in flights or hours (N-CMAPSS)? | Flights: engines last ~74 flights whatever the flight length; a counting rule nearly matches the forest | Held (row 2); row 1 failed |
 | 8 | Is the model safe, reliable, robust and hard to fool? | Late in the last 100 cycles; noise barely matters, a failed key sensor does; a 0.5-std attack doubles late predictions and a range check misses most | 2 of 5 held |
+| 9 | Can it be deployed safely? | Consistency check catches 94% of attacks (range check 24%); the fixed margin cuts late predictions 29% → 5% but makes 55% too early; the life-stage margin was rejected | 2 of 4 held |
 
 ## Engineering check
 
@@ -134,6 +137,26 @@ RMSE treats early and late warnings alike; in maintenance, a late warning means 
 ![Error by life stage](results/error_by_life_stage.png)
 
 Mapped (not certified) to the NIST AI RMF and MITRE ATLAS: see Phase 8 of notebook 05.
+
+## Deployed: a live web app with defences
+
+**[engine-health-rul.streamlit.app](https://engine-health-rul.streamlit.app/)**: notebook 06 trains the model the app uses (FD001) and calibrates its defences against what notebook 05 found.
+
+![Notebook 06 flowchart](docs/notebook06_flowchart.svg)
+
+| Defence | Result on the 100 FD001 test engines |
+|---|---|
+| Physics-consistency check (linked sensors must agree) | Caught 94% of attacked inputs, 1% false alarms |
+| Range check | Caught 24%, 0% false alarms |
+| Fixed safety margin, 34.6 cycles (deployed) | Late predictions 29% → 5%, but too-early 7% → 55% |
+| Life-stage margin (tested, rejected) | Left 18% late: it skips the engines the model wrongly thinks are healthy |
+| Model fingerprint (SHA-256) | Checked before every load; a tampered file is refused |
+
+![Margin trade-off](results/margin_tradeoff.png)
+
+![Defences](results/deploy_defences.png)
+
+The app's attack slider shows, step by step, what an attacker changes, how the estimate moves, and when the consistency check raises the alarm. Run locally: `streamlit run app/streamlit_app.py`. NASA's test engines are downloaded at run time; no data is stored in this repo.
 
 ## Engine and sensors
 
