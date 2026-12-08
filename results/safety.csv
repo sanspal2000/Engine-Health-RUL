@@ -1,0 +1,9 @@
+Subset,Model,RMSE,NASA score per engine,Late by > 10 cycles (%)
+FD001,Baseline 2: one sensor,24.33,14.33,43.4
+FD001,Random Forest,20.88,17.62,30.0
+FD002,Baseline 2: one sensor,33.24,92.94,39.92
+FD002,Random Forest,28.69,53.61,22.47
+FD003,Baseline 2: one sensor,25.11,42.25,46.0
+FD003,Random Forest,21.65,22.61,34.0
+FD004,Baseline 2: one sensor,36.17,63.48,45.56
+FD004,Random Forest,29.88,29.04,27.58

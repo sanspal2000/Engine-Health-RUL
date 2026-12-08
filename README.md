@@ -35,6 +35,7 @@ Each result raised the next question. Predictions were committed to Git **before
 | 5 | Does a severity-weighted life-used feature help? | Cycle count helps ~1 cycle; weighting adds nothing, because every engine flies the same condition mix | Failed |
 | 6 | Why is test error above validation error in FD002/FD004? | The label cap at 125: 22–27% of their test engines have more life left | Held |
 | 7 | Is engine life counted in flights or hours (N-CMAPSS)? | Flights: engines last ~74 flights whatever the flight length; a counting rule nearly matches the forest | Held (row 2); row 1 failed |
+| 8 | Is the model safe, reliable, robust and hard to fool? | Late in the last 100 cycles; noise barely matters, a failed key sensor does; a 0.5-std attack doubles late predictions and a range check misses most | 2 of 5 held |
 
 ## Engineering check
 
@@ -110,6 +111,29 @@ Notebook 03's severity weighting could not be tested on C-MAPSS, because every e
 *3 test engines, SIMULATED. The forest with a flight count comes within 0.8 flights of a pure counting rule, which is not a meaningful difference on 3 engines. All 6 training engines flew long flights, so the hours model never saw a short-flight engine.*
 
 ![Test engines](results/ncmapss_engines.png)
+
+## Is it safe, reliable, robust and hard to fool?
+
+RMSE treats early and late warnings alike; in maintenance, a late warning means an engine flies past its service point. Notebook 05 scores the model with established prognostic metrics and stress tests.
+
+![Notebook 05 flowchart](docs/notebook05_flowchart.svg)
+
+| Question | Metric | Result (Random Forest, 4 subsets) |
+|---|---|---|
+| Safety | % of engines > 10 cycles late | 22–34% (one-sensor baseline: 40–46%) |
+| Safety | Bias in the last 100 cycles of life | Late by +3 to +13 cycles |
+| Reliability | α-λ: within ±20% at 50% / 90% of life | 44–55% / 33–41% |
+| Reliability | Prognostic horizon | ~58–70 cycles before failure |
+| Robustness | RMSE change, sensor noise 0.5 std | −1% to +5% |
+| Robustness | RMSE change, top sensor failed | +6% to +35% |
+| Security | Late engines under a 0.5-std attack | 56–66% |
+| Security | Attacks caught by a range check | 15–25% |
+
+![Robustness and security](results/robustness_security.png)
+
+![Error by life stage](results/error_by_life_stage.png)
+
+Mapped (not certified) to the NIST AI RMF and MITRE ATLAS: see Phase 8 of notebook 05.
 
 ## Engine and sensors
 
