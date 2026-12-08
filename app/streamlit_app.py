@@ -110,9 +110,11 @@ except Exception as e:
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Estimated remaining life", f"{out['latest']:.0f} cycles")
 c2.metric("Conservative estimate", f"{out['conservative']:.0f} cycles",
-          help=f"When the estimate is below {card.get('margin_applies_below', 0):.0f} cycles, a safety margin of "
-               f"{card['safety_margin']:.0f} cycles is subtracted: the model tends to be late near failure (notebook 05). "
-               "Plan maintenance on this number.")
+          help=(f"Estimate minus a safety margin of {card['safety_margin']:.0f} cycles, calibrated on validation engines: "
+                "the model tends to be late near failure (notebook 05). Plan maintenance on this number."
+                if card.get("margin_applies_below") is None else
+                f"When the estimate is below {card['margin_applies_below']:.0f} cycles, minus a safety margin of "
+                f"{card['safety_margin']:.0f} cycles. Plan maintenance on this number."))
 c3.metric("Tree spread (10–90%)", f"{out['band'][0]:.0f}–{out['band'][1]:.0f}")
 c4.metric("True remaining life", f"{true_rul} cycles" if true_rul is not None else "unknown",
           help="From NASA's answer file, shown only for NASA test engines.")
@@ -225,7 +227,7 @@ if shifts:
 with st.expander("How this works, and its limits"):
     st.markdown(f"""
 - **Model:** Random Forest trained on NASA C-MAPSS FD001 (simulated, one flight condition). Evaluation in notebooks 01–05.
-- **Conservative estimate:** when the estimate is below {card.get('margin_applies_below', 0):.0f} cycles, minus a {card['safety_margin']:.0f}-cycle safety margin, calibrated on validation engines (notebook 06). Healthy engines are left alone, because the model is already early for them.
+- **Conservative estimate:** prediction minus a {card['safety_margin']:.0f}-cycle safety margin, calibrated on validation engines (notebook 06). A margin applied only to low estimates was tested and rejected: it left 15% of engines late.
 - **Range check:** flags readings outside what the model saw in training.
 - **Physics-consistency check:** each sensor's trend is predicted from its partners; large disagreement suggests a faulty sensor or tampered input.
 - **Fingerprint:** the model file's SHA-256 (`{card['model_sha256'][:16]}...`) is checked before loading.

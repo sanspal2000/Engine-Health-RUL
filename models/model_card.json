@@ -96,6 +96,7 @@
     "W32_avg"
   ],
   "safety_margin": 34.611496655958454,
+  "margin_applies_below": null,
   "feature_min": {
     "T24": -2.9462642214887693,
     "T30": -3.1960213854319988,

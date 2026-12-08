@@ -149,7 +149,8 @@ def conservative(estimate, card):
     Works on one number or an array.
     """
     est = np.asarray(estimate, dtype=float)
-    below = card.get("margin_applies_below", np.inf)
+    below = card.get("margin_applies_below")
+    below = np.inf if below is None else below          # None = fixed margin, applied to every estimate
     out = np.where(est < below, np.maximum(0.0, est - card["safety_margin"]), est)
     return float(out) if out.ndim == 0 else out
 
