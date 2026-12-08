@@ -4,7 +4,7 @@ Uses simulated turbofan data. Not for real maintenance decisions.
 
 Predicts how many cycles a turbofan engine has left before failure, from its sensor readings, and checks the result against engine physics.
 
-**Status:** Phase 1 complete (Dec 2026). Data: NASA C-MAPSS FD001, **SIMULATED**.
+**Status:** complete (Dec 2026): 4 notebooks, 7 iterations. Data: NASA C-MAPSS (FD001–FD004) and N-CMAPSS (DS02), all **SIMULATED**.
 
 ## Results
 
@@ -140,25 +140,29 @@ flowchart LR
 
 | Dataset | Label | Source | Licence | Citation |
 |---|---|---|---|---|
-| NASA C-MAPSS, FD001 | SIMULATED | data.nasa.gov | None stated; public access | Saxena, Goebel, Simon & Eklund (2008), "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08 |
+| NASA C-MAPSS, FD001–FD004 | SIMULATED | data.nasa.gov | None stated; public access | Saxena, Goebel, Simon & Eklund (2008), "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08 |
+| NASA N-CMAPSS, DS02 | SIMULATED (real flight profiles as input) | Figshare copy (NASA's official link returned "Access Denied" on 4 Dec 2026) | CC0 1.0 per the dataset's paper; NASA's page lists no licence and asks users to acknowledge the repository | Arias Chao, Kulkarni, Goebel & Fink (2021), "Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diagnostics", *Data* 6(1), 5 |
 
 Data files are not stored in this repo.
 
 ## Assumptions and limits
 
-- Remaining-life labels capped at 125 cycles; test scored against the true, uncapped value.
-- Model settings are common starting values, not tuned. One random seed.
-- One operating condition, one fault mode (HPC degradation). Simulated data: nothing here applies to real engines.
+- C-MAPSS remaining-life labels capped at 125 cycles; test scored against the true, uncapped value (this explains the higher FD002/FD004 test error, see Phase 7 of notebook 02).
+- Model settings are common starting values, not tuned. 5 random seeds per result.
+- N-CMAPSS: 9 engines, 3 in test, so its results are indicative; all 6 training engines flew long flights.
+- Simulated data only: nothing here applies to real engines.
 - Correlation and feature importance show association, not cause.
 
 ## How to run (Windows)
 
 1. `python -m venv .enginevenv` then `.enginevenv\Scripts\activate.bat`
 2. `pip install -r requirements.txt`
-3. Download `CMAPSSData.zip` from data.nasa.gov and unzip it into `data/raw/`
-4. Open `notebooks/01_rul_fd001.ipynb` and Run All
+3. C-MAPSS: download `CMAPSSData.zip` from data.nasa.gov and unzip it into `data/raw/`
+4. N-CMAPSS (notebook 04 only): put `N-CMAPSS_DS02-006.h5` into `data/raw/ncmapss/` (see the data ledger for the source)
+5. Run the notebooks in order: `01_rul_fd001` → `02_all_subsets` → `03_life_used` → `04_ncmapss`. Notebook 04's first run takes several minutes and needs about 2 GB of free memory.
 
 ## Next
+
 - N-CMAPSS with a training fleet that mixes short, medium and long flights (other subsets)
 - Sensor features per flight phase (climb, cruise, descent) instead of whole-flight averages
 - Try other label caps on C-MAPSS
