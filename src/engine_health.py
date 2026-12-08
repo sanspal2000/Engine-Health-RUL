@@ -32,7 +32,11 @@ def read_cards(source):
     if df.shape[1] != len(COLS):
         raise ValueError(f"Expected {len(COLS)} columns per row, found {df.shape[1]}.")
     df.columns = COLS
-    if not np.isfinite(df.to_numpy(dtype=float)).all():
+    try:
+        df[SETTINGS + SENSORS] = df[SETTINGS + SENSORS].astype(float)   # some sensors are stored as whole numbers
+    except (TypeError, ValueError):
+        raise ValueError("The file contains non-numeric values.")
+    if not np.isfinite(df[SETTINGS + SENSORS].to_numpy()).all():
         raise ValueError("The file contains missing or non-numeric values.")
     return df
 
@@ -138,6 +142,18 @@ def run_checks(raw, feats, card):
 
 
 # ---------- prediction ----------
+def conservative(estimate, card):
+    """
+    Conservative estimate. Life-stage margin: subtract the safety margin only when the estimate is
+    below the zone where the model was found to be late (card['margin_applies_below'] cycles).
+    Works on one number or an array.
+    """
+    est = np.asarray(estimate, dtype=float)
+    below = card.get("margin_applies_below", np.inf)
+    out = np.where(est < below, np.maximum(0.0, est - card["safety_margin"]), est)
+    return float(out) if out.ndim == 0 else out
+
+
 def predict_engine(model, card, raw):
     """Remaining life at every cycle of one engine's history, plus the latest estimate with its band and checks."""
     if raw["unit"].nunique() != 1:
@@ -151,7 +167,7 @@ def predict_engine(model, card, raw):
         "cycles": feats["cycle"].to_numpy(),
         "history": history,
         "latest": latest,
-        "conservative": max(0.0, latest - card["safety_margin"]),
+        "conservative": conservative(latest, card),
         "band": (float(np.percentile(trees, 10)), float(np.percentile(trees, 90))),
         "checks": run_checks(raw, feats, card),
         "feats": feats,
@@ -191,3 +207,31 @@ def tamper_last_window(model, card, raw, eps=0.5):
     for s, sh in shifts.items():
         raw.loc[idx, s] = raw.loc[idx, s] + sh * card["sensor_std"][s]
     return raw, {s: sh for s, sh in shifts.items() if sh != 0}
+
+
+SENSOR_INFO = {
+    "T2": "fan inlet temp", "T24": "LPC outlet temp", "T30": "HPC outlet temp", "T50": "LPT outlet temp",
+    "P2": "fan inlet pressure", "P15": "bypass duct pressure", "P30": "HPC outlet pressure",
+    "Nf": "fan speed", "Nc": "core speed", "epr": "engine pressure ratio", "Ps30": "HPC outlet static pressure",
+    "phi": "fuel flow / Ps30", "NRf": "corrected fan speed", "NRc": "corrected core speed",
+    "BPR": "bypass ratio", "farB": "burner fuel-air ratio", "htBleed": "bleed enthalpy",
+    "Nf_dmd": "demanded fan speed", "PCNfR_dmd": "demanded corrected fan speed",
+    "W31": "HPT coolant bleed", "W32": "LPT coolant bleed",
+}
+
+
+def consistency_history(feats, card):
+    """Physics-consistency score at every cycle of an engine's history."""
+    return consistency_score(feats, card)
+
+
+def attack_sweep(model, card, raw, strengths):
+    """Estimate and consistency score of the latest card as attack strength rises."""
+    rows = []
+    for eps in strengths:
+        attacked = raw if eps == 0 else tamper_last_window(model, card, raw, eps)[0]
+        feats = features_for(attacked, card)
+        rows.append({"strength": eps,
+                     "estimate": float(model.predict(feats[card["features"]].iloc[[-1]])[0]),
+                     "consistency": float(consistency_score(feats.iloc[[-1]], card)[0])})
+    return pd.DataFrame(rows)

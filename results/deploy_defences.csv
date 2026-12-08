@@ -1,0 +1,5 @@
+Shown to user,RMSE,Late by > 10 (%),Early by > 25 (%),index,Range check,Physics-consistency check,Either check
+Prediction,20.6,29.0,7.0,,,,
+Prediction − safety margin,35.5,5.0,55.0,,,,
+,,,,"Clean cards flagged (false alarms, %)",0.0,1.0,1.0
+,,,,"Attacked cards flagged (caught, %)",25.0,94.0,95.0
