@@ -1,0 +1,18 @@
+Model,Seed,Test RMSE
+Baseline 1: average,0,20.38
+Baseline 2: one sensor (T50_avg),0,60.93
+Random Forest A: sensors only,0,20.05
+Random Forest B: + flights so far,0,8.57
+Random Forest C: + hours so far,0,26.29
+Random Forest A: sensors only,1,19.62
+Random Forest B: + flights so far,1,8.54
+Random Forest C: + hours so far,1,26.36
+Random Forest A: sensors only,2,19.65
+Random Forest B: + flights so far,2,8.58
+Random Forest C: + hours so far,2,26.93
+Random Forest A: sensors only,3,20.03
+Random Forest B: + flights so far,3,8.73
+Random Forest C: + hours so far,3,26.65
+Random Forest A: sensors only,4,21.28
+Random Forest B: + flights so far,4,8.56
+Random Forest C: + hours so far,4,26.69

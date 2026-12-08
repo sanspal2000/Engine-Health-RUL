@@ -34,6 +34,7 @@ Each result raised the next question. Predictions were committed to Git **before
 | 4 | Does the method hold on harder subsets? | Yes, 20 of 20 runs; flight conditions cost ~8 cycles, a second fault mode ~1 | Held |
 | 5 | Does a severity-weighted life-used feature help? | Cycle count helps ~1 cycle; weighting adds nothing, because every engine flies the same condition mix | Failed |
 | 6 | Why is test error above validation error in FD002/FD004? | The label cap at 125: 22–27% of their test engines have more life left | Held |
+| 7 | Is engine life counted in flights or hours (N-CMAPSS)? | Flights: engines last ~74 flights whatever the flight length; a counting rule nearly matches the forest | Held (row 2); row 1 failed |
 
 ## Engineering check
 
@@ -88,6 +89,28 @@ Sensors show the *symptoms* of wear; a maintenance logbook shows the *exposure*.
 
 **Engineering takeaway:** severity weighting only helps when machines do *different* work, such as one fleet on harsh duty and another on mild duty. C-MAPSS does not simulate that, so the idea is untested here rather than disproved.
 
+## Flights or hours? (NASA N-CMAPSS)
+
+Notebook 03's severity weighting could not be tested on C-MAPSS, because every engine flew the same mix. N-CMAPSS feeds real recorded flight profiles into the engine model, and its engines fly short, medium or long flights. Notebook 04 asks whether engine life is better counted in flights or in hours flown.
+
+![Notebook 04 flowchart](docs/notebook04_flowchart.svg)
+
+![Flights vs hours to failure](results/ncmapss_flights_vs_hours.png)
+
+**Life is counted in flights.** Engines lasted 59–89 flights whatever the flight length, while hours to failure ranged from 44 to 287. Each take-off and landing uses up a roughly fixed share of life, as in low-cycle fatigue.
+
+| Model | Test RMSE (flights) |
+|---|---|
+| Average remaining life | 20.38 |
+| Average life − flights flown (counting rule) | 9.36 |
+| Random Forest, sensors only | 20.13 ± 0.67 |
+| Random Forest + flights so far | **8.60 ± 0.08** |
+| Random Forest + hours so far | 26.58 ± 0.26 |
+
+*3 test engines, SIMULATED. The forest with a flight count comes within 0.8 flights of a pure counting rule, which is not a meaningful difference on 3 engines. All 6 training engines flew long flights, so the hours model never saw a short-flight engine.*
+
+![Test engines](results/ncmapss_engines.png)
+
 ## Engine and sensors
 
 ![Sensor locations](docs/turbofan_sensors.svg)
@@ -136,6 +159,6 @@ Data files are not stored in this repo.
 4. Open `notebooks/01_rul_fd001.ipynb` and Run All
 
 ## Next
-
-- Test severity-weighted life used on a fleet with different duty cycles.
-- Try other label caps (e.g. 150) to reduce under-prediction of engines with long remaining life.
+- N-CMAPSS with a training fleet that mixes short, medium and long flights (other subsets)
+- Sensor features per flight phase (climb, cruise, descent) instead of whole-flight averages
+- Try other label caps on C-MAPSS
